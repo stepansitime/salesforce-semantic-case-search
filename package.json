@@ -1,0 +1,13 @@
+{
+  "name": "salesforce-semantic-case-search",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Semantic search over Salesforce Cases with Voyage AI embeddings and Claude.",
+  "scripts": {
+    "test": "sfdx-lwc-jest",
+    "test:watch": "sfdx-lwc-jest --watch"
+  },
+  "devDependencies": {
+    "@salesforce/sfdx-lwc-jest": "^7.0.0"
+  }
+}

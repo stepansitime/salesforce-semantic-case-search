@@ -1,0 +1,38 @@
+<template>
+    <lightning-card title="Similar solved cases" icon-name="standard:case">
+        <div class="slds-p-horizontal_medium">
+            <div class="slds-m-bottom_small">
+                <lightning-button class="find slds-m-right_x-small" label="Find similar cases" onclick={handleFind}></lightning-button>
+                <lightning-button class="draft-button" variant="brand" label="Draft reply" onclick={handleDraft}></lightning-button>
+            </div>
+
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+
+            <template lwc:if={error}>
+                <p class="error slds-text-color_error">{error}</p>
+            </template>
+
+            <template lwc:if={hasMatches}>
+                <ul class="matches slds-has-dividers_bottom-space">
+                    <template for:each={rows} for:item="row">
+                        <li key={row.caseId} class="slds-item">
+                            <a href={row.url}>{row.caseNumber}</a>
+                            <span> · {row.subject}</span>
+                            <span class="slds-badge slds-m-left_x-small">{row.scoreLabel}</span>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+
+            <template lwc:if={showEmpty}>
+                <p class="empty">No similar solved cases found.</p>
+            </template>
+
+            <template lwc:if={draft}>
+                <lightning-textarea class="draft" label="Draft reply" value={draft}></lightning-textarea>
+            </template>
+        </div>
+    </lightning-card>
+</template>
